@@ -3,7 +3,13 @@ package com.example.demo.com.example.demo.Student;
 import java.time.LocalDate;
 import java.time.Period;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 @Entity
 @Table
@@ -85,8 +91,11 @@ public class Student {
     }
 
     public Integer getAge() {
-        return Period.between(this.dob, LocalDate.now()).getYears();
+    if (this.dob == null) {
+        return null;
     }
+    return Period.between(this.dob, LocalDate.now()).getYears();
+}
 
     public void setAge(Integer age) {
         this.age = age;
